@@ -1,13 +1,19 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-app=FastAPI(
-    title="choose your own advanture  GAME  API",
+from backend.routers import job, story
+from backend.core.config import settings
+
+
+app = FastAPI(
+    title="Choose Your Own Adventure GAME API",
     description="API to generate cool story",
     version="0.1.0",
     docs_url="/docs",
     redoc_url="/redoc"
 )
+
+
 app.add_middleware(
     CORSMiddleware,
     allow_origins=["*"],
@@ -15,6 +21,19 @@ app.add_middleware(
     allow_methods=["*"],
     allow_headers=["*"],
 )
+
+
+# Add routers to FastAPI
+app.include_router(
+    job.router,
+    prefix=settings.API_PREFIX
+)
+
+app.include_router(
+    story.router,
+    prefix=settings.API_PREFIX
+)
+
 
 if __name__ == "__main__":
     import uvicorn

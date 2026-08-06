@@ -44,4 +44,5 @@ class completeStoryResponse(storyBase):
     class Config:
         from_attribute=True
 
+
         # schemas = how stories enter and leave your API.
