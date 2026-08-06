@@ -1,5 +1,6 @@
 from typing import List
-from pydantic_settings import BaseSettings
+from pathlib import Path
+from pydantic_settings import BaseSettings, SettingsConfigDict
 from pydantic import field_validator
 
 
@@ -13,6 +14,10 @@ class Settings(BaseSettings):
 
     OPENAI_API_KEY: str = ""
 
+    model_config = SettingsConfigDict(
+         env_file=Path(__file__).resolve().parents[3] / ".env"
+    )
+
     @field_validator("ALLOWED_ORIGINS")
     @classmethod
     def parse_allowed_origins(cls, v: str) -> List[str]:
@@ -22,13 +27,4 @@ class Settings(BaseSettings):
         return [origin.strip() for origin in v.split(",")]
 
 
-# .env file
-#      |
-#      ↓
-# BaseSettings reads values
-#      |
-#      ↓
-# field_validator cleans/checks values
-#      |
-#      ↓
-# FastAPI uses the settings
+settings = Settings()

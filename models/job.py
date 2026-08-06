@@ -18,7 +18,8 @@ class story(Base):
     completed_job=Column(DateTime(timezone=True),nullable=True)
 
 class storyNodes(Base):
-    __tablename="story_nodes"
+    __tablename__="story_jobs"
+    __table_args__={"extend_existing": True}
 
     id=Column(Integer,primary_key=True,index=True)
     story_id=Column(Integer,ForeignKey("stories.id"),index=True)
@@ -28,4 +29,4 @@ class storyNodes(Base):
     is_winning_ending=Column(Boolean,default=False)
     options=Column(JSON,default=list)
 
-    story=relationship(argument="story",back_populate="nodes")
+    story=relationship(argument="Story")
